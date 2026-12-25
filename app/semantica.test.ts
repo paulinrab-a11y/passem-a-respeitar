@@ -346,6 +346,20 @@ describe('home renderizada', () => {
     expect(linhas.at(-1)?.textContent).toBe('Passem a respeitar');
   });
 
+  // #419: 03:00 UTC e meia-noite em Brasilia; o dia 6 ainda mostra, o 7 nao.
+  it('a mensagem de festas fica abaixo do logo ate 06/01/2027 e depois some', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    try {
+      vi.setSystemTime('2027-01-07T02:59:00Z');
+      const linha = (await home()).querySelector('#hero h1 + p.festas');
+      expect(linha?.textContent).toBe('Feliz Natal e Feliz Ano Novo');
+      vi.setSystemTime('2027-01-07T03:00:00Z');
+      expect((await home()).querySelector('.festas')).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   // #269: a data de lancamento e publica desde o pre-save. Sai do servidor, de
   // lib/ep.ts, entre a frase e os botoes, num <time> que o Google le.
   it('a linha do lancamento fica entre a frase e os botoes, com a data de lib/ep.ts', async () => {
