@@ -338,6 +338,8 @@ footer.assina .assina-credito a{color:var(--prata);text-decoration:underline;tex
   #hero{padding:0 var(--gutter) 7vh}
   #hero h1 img{width:min(92vw,560px)}
   #hero .desce{display:none}
+  /* Quebra em duas linhas antes de chegar no botao do concierge. */
+  #hero .festas{max-width:calc(100% - 130px)}
   .elo{min-height:88vh;padding:0 var(--gutter)}
   .elo:nth-child(even){justify-content:flex-start}
   .elo .box{width:100%}
