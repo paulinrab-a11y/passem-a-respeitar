@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { baseDoSite } from '@/lib/base-do-site';
 import { DESCRICAO_DO_SITE, NOME_DO_SITE } from '@/lib/cartao-do-link';
 import { grafoDoSite } from '@/lib/dados-estruturados';
+import { diaMaisDias } from '@/lib/datas';
 import { DATA_DE_LANCAMENTO, LANCAMENTO_CURTO, NOME_DO_LANCAMENTO } from '@/lib/ep';
 import { vitrine } from '@/lib/loja/catalogo';
 import { PRAZO_DE_PRODUCAO_DIAS } from '@/lib/loja/prazo';
@@ -36,6 +37,8 @@ export default async function Home() {
   // codigo seria pior do que nao mostrar preco: a pessoa veria um numero que
   // ninguem garante.
   const temMerch = Boolean(camiseta);
+  // A mensagem de festas (#419) sai sozinha depois do dia 6, em Brasilia.
+  const festas = diaMaisDias(new Date().toISOString(), 0).iso <= '2027-01-06';
   // Nenhum tamanho vem marcado (#347): era M para todo mundo, e quem nao
   // olhava os botoes comprava M sem ter escolhido. O frete da ficha nao
   // depende do tamanho (peso e caixa sao os mesmos), entao a cotacao usa o
@@ -212,6 +215,7 @@ export default async function Home() {
             />
             <span>Passem a respeitar</span>
           </h1>
+          {festas && <p className="festas">Feliz Natal e Feliz Ano Novo</p>}
           <div className="desce" aria-hidden="true">
             puxa a corrente
           </div>

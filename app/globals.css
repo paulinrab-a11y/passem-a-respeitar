@@ -116,6 +116,8 @@ section{position:relative}
 #hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--gutter) 9vh}
 #hero h1{font-family:var(--logo);font-size:clamp(60px, 13.5vw, 200px);line-height:.84;color:#fff;text-shadow:0 0 40px var(--vermelho-luz);letter-spacing:0;max-width:11ch}
 #hero h1 img{width:min(760px,88vw);height:auto;filter:drop-shadow(0 0 40px var(--vermelho-luz))}
+/* Mensagem de festas (#419): a letra e o tamanho da frase do fecho. */
+#hero .festas{font-family:var(--display);text-transform:uppercase;font-size:clamp(18px,2.4vw,30px);letter-spacing:.06em;line-height:1.1;color:var(--prata);margin-top:24px}
 #sala h3 img{width:min(420px,70vw);height:auto}
 #hero .desce{position:absolute;right:var(--gutter);bottom:9vh;font-size:12px;letter-spacing:.24em;color:var(--prata-2);writing-mode:vertical-rl}
 #hero .desce::after{content:"";display:block;width:1px;height:60px;background:var(--prata-3);margin:14px auto 0;animation:desce 1.8s ease-in-out infinite;transform-origin:top}
